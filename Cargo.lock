@@ -3972,6 +3972,7 @@ dependencies = [
  "html5ever 0.39.0",
  "keyboard-types",
  "markup5ever_rcdom",
+ "memmap2",
  "parley",
  "regex",
  "reqwest",
@@ -3980,6 +3981,7 @@ dependencies = [
  "serde_json",
  "tokio",
  "webbrowser",
+ "winit",
 ]
 
 [[package]]

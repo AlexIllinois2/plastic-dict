@@ -15,6 +15,19 @@ use std::path::PathBuf;
 /// 返回值带 `\\?\` 前缀 (功能无碍, 显示难看), 这里去掉。
 /// 取不到时退化为当前目录。
 pub fn exe_dir() -> PathBuf {
+    // AppImage 模式: squashfs 挂载点只读, current_exe 指向内部; AppImage runtime
+    // 会注入 APPIMAGE 环境变量 (指向 .AppImage 文件), 数据根改放它旁边, 延续便携语义。
+    if let Ok(appimage) = std::env::var("APPIMAGE") {
+        if !appimage.trim().is_empty() {
+            if let Some(dir) = std::fs::canonicalize(&appimage)
+                .unwrap_or_else(|_| PathBuf::from(&appimage))
+                .parent()
+                .map(|d| d.to_path_buf())
+            {
+                return dir;
+            }
+        }
+    }
     let exe = match std::env::current_exe() {
         Ok(p) => p,
         Err(_) => return PathBuf::from("."),
