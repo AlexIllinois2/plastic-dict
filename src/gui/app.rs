@@ -167,7 +167,7 @@ pub fn App() -> Element {
                     },
                     // 用汉字而不是 ⌂/⟲ 之类符号: Blitz 只在 emoji 上做字形回退,
                     // 少见的符号字形会直接画成豆腐块
-                    "回"
+                    "返回"
                 }
                 button {
                     title: "缩小 (Ctrl+-)",
